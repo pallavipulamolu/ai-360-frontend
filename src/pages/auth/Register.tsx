@@ -76,9 +76,9 @@ const Register = () => {
       await register(email, password, name);
       toast({
         title: "Account Created!",
-        description: "Welcome to InternMatch. Let's set up your profile.",
+        description: "Welcome to InternMatch. Let's complete your profile to get started.",
       });
-      navigate('/profile');
+      navigate('/profile-completion');
     } catch (error) {
       toast({
         title: "Registration Failed",

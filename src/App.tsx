@@ -9,6 +9,7 @@ import AuthLayout from "./components/layout/AuthLayout";
 import MainLayout from "./components/layout/MainLayout";
 import Login from "./pages/auth/Login";
 import Register from "./pages/auth/Register";
+import ProfileCompletion from "./pages/ProfileCompletion";
 import Dashboard from "./pages/Dashboard";
 import Profile from "./pages/Profile";
 import SavedInternships from "./pages/SavedInternships";
@@ -20,6 +21,7 @@ import AdminInternships from "./pages/admin/AdminInternships";
 // Components
 import { AuthProvider } from "./contexts/AuthContext";
 import { ChatbotWidget } from "./components/chatbot/ChatbotWidget";
+import ProtectedRoute from "./components/ProtectedRoute";
 
 const queryClient = new QueryClient();
 
@@ -38,8 +40,15 @@ const App = () => (
               <Route index element={<Navigate to="login" replace />} />
             </Route>
 
+            {/* Profile Completion Route */}
+            <Route path="/profile-completion" element={<ProfileCompletion />} />
+
             {/* Protected Main Routes */}
-            <Route path="/" element={<MainLayout />}>
+            <Route path="/" element={
+              <ProtectedRoute>
+                <MainLayout />
+              </ProtectedRoute>
+            }>
               <Route index element={<Navigate to="dashboard" replace />} />
               <Route path="dashboard" element={<Dashboard />} />
               <Route path="profile" element={<Profile />} />

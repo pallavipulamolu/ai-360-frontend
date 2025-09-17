@@ -4,6 +4,35 @@
 
 **URL**: https://lovable.dev/projects/c9b16860-18f1-4f43-879b-1a5f62c4b3b6
 
+## Environment Setup
+
+### Backend API Configuration
+
+The frontend is configured to connect to the backend API. Make sure you have the `.env` file in the frontend directory with the correct backend URL:
+
+```env
+# Backend API Configuration
+VITE_API_BASE_URL=http://localhost:8000/api/v1
+
+# Development Configuration
+VITE_APP_NAME=InternMatch
+VITE_APP_VERSION=1.0.0
+```
+
+### Starting the Application
+
+1. **Start the Backend** (in backend directory):
+   ```bash
+   cd backend
+   python3 fresh_start.py
+   ```
+
+2. **Start the Frontend** (in frontend directory):
+   ```bash
+   cd frontend
+   npm run dev
+   ```
+
 ## How can I edit this code?
 
 There are several ways of editing your application.

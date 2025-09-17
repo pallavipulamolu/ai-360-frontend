@@ -1,12 +1,5 @@
 import React, { createContext, useContext, useState, useEffect } from 'react';
-
-interface User {
-  id: string;
-  email: string;
-  name: string;
-  role: 'student' | 'admin';
-  profileComplete?: boolean;
-}
+import { authApi, tokenManager, User } from '../services/api';
 
 interface AuthContextType {
   user: User | null;
@@ -14,6 +7,7 @@ interface AuthContextType {
   login: (email: string, password: string) => Promise<void>;
   register: (email: string, password: string, name: string) => Promise<void>;
   logout: () => void;
+  updateProfileCompletion: (completed: boolean) => void;
   isAuthenticated: boolean;
   isAdmin: boolean;
 }
@@ -33,32 +27,44 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    // Check for stored user session
-    const storedUser = localStorage.getItem('user');
-    if (storedUser) {
-      setUser(JSON.parse(storedUser));
-    }
-    setLoading(false);
+    // Check for stored token and validate it
+    const checkAuth = async () => {
+      const token = tokenManager.getToken();
+      if (token) {
+        try {
+          const response = await authApi.verifyToken();
+          if (response.valid && response.user) {
+            // Get full user data
+            const fullUser = await authApi.getCurrentUser();
+            setUser(fullUser);
+          } else {
+            // Token is invalid, remove it
+            tokenManager.removeToken();
+          }
+        } catch (error) {
+          // Token verification failed, remove it
+          tokenManager.removeToken();
+        }
+      }
+      setLoading(false);
+    };
+
+    checkAuth();
   }, []);
 
   const login = async (email: string, password: string) => {
     setLoading(true);
     try {
-      // TODO: Replace with actual API call
-      await new Promise(resolve => setTimeout(resolve, 1000));
+      const response = await authApi.login({ email, password });
       
-      const mockUser: User = {
-        id: '1',
-        email,
-        name: email.split('@')[0],
-        role: email.includes('admin') ? 'admin' : 'student',
-        profileComplete: !email.includes('admin')
-      };
-
-      setUser(mockUser);
-      localStorage.setItem('user', JSON.stringify(mockUser));
+      // Store token
+      tokenManager.setToken(response.access_token);
+      
+      // Get user data
+      const userData = await authApi.getCurrentUser();
+      setUser(userData);
     } catch (error) {
-      throw new Error('Login failed');
+      throw new Error(error instanceof Error ? error.message : 'Login failed');
     } finally {
       setLoading(false);
     }
@@ -67,21 +73,19 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
   const register = async (email: string, password: string, name: string) => {
     setLoading(true);
     try {
-      // TODO: Replace with actual API call
-      await new Promise(resolve => setTimeout(resolve, 1000));
+      const userData = await authApi.register({ 
+        email, 
+        password, 
+        name, 
+        role: 'student' 
+      });
       
-      const mockUser: User = {
-        id: Date.now().toString(),
-        email,
-        name,
-        role: 'student',
-        profileComplete: false
-      };
-
-      setUser(mockUser);
-      localStorage.setItem('user', JSON.stringify(mockUser));
+      // After registration, automatically log in
+      const response = await authApi.login({ email, password });
+      tokenManager.setToken(response.access_token);
+      setUser(userData);
     } catch (error) {
-      throw new Error('Registration failed');
+      throw new Error(error instanceof Error ? error.message : 'Registration failed');
     } finally {
       setLoading(false);
     }
@@ -89,7 +93,14 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
 
   const logout = () => {
     setUser(null);
-    localStorage.removeItem('user');
+    tokenManager.removeToken();
+  };
+
+  const updateProfileCompletion = (completed: boolean) => {
+    if (user) {
+      const updatedUser = { ...user, profile_complete: completed };
+      setUser(updatedUser);
+    }
   };
 
   const value: AuthContextType = {
@@ -98,6 +109,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     login,
     register,
     logout,
+    updateProfileCompletion,
     isAuthenticated: !!user,
     isAdmin: user?.role === 'admin'
   };
