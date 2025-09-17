@@ -85,7 +85,7 @@ const SavedInternships = () => {
   const [internships, setInternships] = useState<SavedInternship[]>(mockSavedInternships);
   const [filteredInternships, setFilteredInternships] = useState<SavedInternship[]>(mockSavedInternships);
   const [searchTerm, setSearchTerm] = useState('');
-  const [statusFilter, setStatusFilter] = useState('');
+  const [statusFilter, setStatusFilter] = useState('all-statuses');
   const [sortBy, setSortBy] = useState('savedDate');
 
   const filterAndSort = () => {
@@ -102,7 +102,7 @@ const SavedInternships = () => {
     }
 
     // Status filter
-    if (statusFilter) {
+    if (statusFilter && statusFilter !== 'all-statuses') {
       filtered = filtered.filter(internship => internship.status === statusFilter);
     }
 
@@ -228,7 +228,7 @@ const SavedInternships = () => {
                   <SelectValue placeholder="Filter by status" />
                 </SelectTrigger>
                 <SelectContent>
-                  <SelectItem value="">All statuses</SelectItem>
+                  <SelectItem value="all-statuses">All statuses</SelectItem>
                   <SelectItem value="Saved">Saved</SelectItem>
                   <SelectItem value="Interested">Interested</SelectItem>
                   <SelectItem value="Applied">Applied</SelectItem>

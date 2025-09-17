@@ -85,7 +85,7 @@ const AdminInternships = () => {
   const [internships, setInternships] = useState<Internship[]>(mockInternships);
   const [filteredInternships, setFilteredInternships] = useState<Internship[]>(mockInternships);
   const [searchTerm, setSearchTerm] = useState('');
-  const [statusFilter, setStatusFilter] = useState('');
+  const [statusFilter, setStatusFilter] = useState('all-statuses');
   const [isFormOpen, setIsFormOpen] = useState(false);
   const [editingInternship, setEditingInternship] = useState<Internship | null>(null);
   const [newSkill, setNewSkill] = useState('');
@@ -117,7 +117,7 @@ const AdminInternships = () => {
       );
     }
 
-    if (statusFilter) {
+    if (statusFilter && statusFilter !== 'all-statuses') {
       filtered = filtered.filter(internship => internship.status === statusFilter);
     }
 
@@ -311,7 +311,7 @@ const AdminInternships = () => {
                   <SelectValue placeholder="Filter by status" />
                 </SelectTrigger>
                 <SelectContent>
-                  <SelectItem value="">All statuses</SelectItem>
+                  <SelectItem value="all-statuses">All statuses</SelectItem>
                   <SelectItem value="Draft">Draft</SelectItem>
                   <SelectItem value="Active">Active</SelectItem>
                   <SelectItem value="Paused">Paused</SelectItem>

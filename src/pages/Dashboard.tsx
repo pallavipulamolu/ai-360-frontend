@@ -95,7 +95,7 @@ const Dashboard = () => {
   const [filteredInternships, setFilteredInternships] = useState<Internship[]>(mockInternships);
   const [searchTerm, setSearchTerm] = useState('');
   const [locationFilter, setLocationFilter] = useState('');
-  const [typeFilter, setTypeFilter] = useState('');
+  const [typeFilter, setTypeFilter] = useState('all-types');
   const [sortBy, setSortBy] = useState('relevance');
   const [isLoading, setIsLoading] = useState(false);
 
@@ -124,7 +124,7 @@ const Dashboard = () => {
     }
 
     // Type filter
-    if (typeFilter) {
+    if (typeFilter && typeFilter !== 'all-types') {
       filtered = filtered.filter(internship => internship.type === typeFilter);
     }
 
@@ -277,7 +277,7 @@ const Dashboard = () => {
                     <SelectValue placeholder="All types" />
                   </SelectTrigger>
                   <SelectContent>
-                    <SelectItem value="">All types</SelectItem>
+                    <SelectItem value="all-types">All types</SelectItem>
                     <SelectItem value="Remote">Remote</SelectItem>
                     <SelectItem value="On-site">On-site</SelectItem>
                     <SelectItem value="Hybrid">Hybrid</SelectItem>
