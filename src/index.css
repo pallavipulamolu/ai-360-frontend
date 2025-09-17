@@ -2,57 +2,93 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Definition of the design system. All colors, gradients, fonts, etc should be defined here. 
-All colors MUST be HSL.
-*/
+/* Student Internship Portal Design System */
 
 @layer base {
   :root {
-    --background: 0 0% 100%;
-    --foreground: 222.2 84% 4.9%;
-
+    /* Background Colors */
+    --background: 248 250 252;
+    --foreground: 215 25% 27%;
+    
+    /* Card System */
     --card: 0 0% 100%;
-    --card-foreground: 222.2 84% 4.9%;
-
-    --popover: 0 0% 100%;
-    --popover-foreground: 222.2 84% 4.9%;
-
-    --primary: 222.2 47.4% 11.2%;
-    --primary-foreground: 210 40% 98%;
-
-    --secondary: 210 40% 96.1%;
-    --secondary-foreground: 222.2 47.4% 11.2%;
-
-    --muted: 210 40% 96.1%;
-    --muted-foreground: 215.4 16.3% 46.9%;
-
-    --accent: 210 40% 96.1%;
-    --accent-foreground: 222.2 47.4% 11.2%;
-
-    --destructive: 0 84.2% 60.2%;
-    --destructive-foreground: 210 40% 98%;
-
-    --border: 214.3 31.8% 91.4%;
-    --input: 214.3 31.8% 91.4%;
-    --ring: 222.2 84% 4.9%;
-
-    --radius: 0.5rem;
-
-    --sidebar-background: 0 0% 98%;
-
-    --sidebar-foreground: 240 5.3% 26.1%;
-
-    --sidebar-primary: 240 5.9% 10%;
-
-    --sidebar-primary-foreground: 0 0% 98%;
-
-    --sidebar-accent: 240 4.8% 95.9%;
-
-    --sidebar-accent-foreground: 240 5.9% 10%;
-
+    --card-foreground: 215 25% 27%;
+    --card-hover: 248 250 252;
+    
+    /* Brand Colors - Professional Blue to Purple */
+    --primary: 224 76% 48%;
+    --primary-foreground: 0 0% 100%;
+    --primary-light: 224 76% 58%;
+    --primary-dark: 224 76% 38%;
+    
+    /* Secondary - Purple Accent */
+    --secondary: 262 52% 47%;
+    --secondary-foreground: 0 0% 100%;
+    --secondary-light: 262 52% 57%;
+    
+    /* Accent - Coral/Orange */
+    --accent: 14 86% 57%;
+    --accent-foreground: 0 0% 100%;
+    --accent-light: 14 86% 67%;
+    
+    /* Success - Green */
+    --success: 142 71% 45%;
+    --success-foreground: 0 0% 100%;
+    --success-light: 142 71% 55%;
+    
+    /* Warning - Amber */
+    --warning: 38 92% 50%;
+    --warning-foreground: 0 0% 100%;
+    
+    /* Destructive - Red */
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+    
+    /* Neutral System */
+    --muted: 220 14% 96%;
+    --muted-foreground: 215 16% 47%;
+    --muted-dark: 220 14% 91%;
+    
+    /* Interactive Elements */
+    --border: 220 13% 91%;
+    --input: 220 13% 91%;
+    --ring: 224 76% 48%;
+    --input-focus: 0 0% 100%;
+    
+    /* Gradients */
+    --gradient-primary: linear-gradient(135deg, hsl(224 76% 48%), hsl(262 52% 47%));
+    --gradient-secondary: linear-gradient(135deg, hsl(262 52% 47%), hsl(14 86% 57%));
+    --gradient-subtle: linear-gradient(180deg, hsl(248 250 252), hsl(0 0% 100%));
+    --gradient-card: linear-gradient(145deg, hsl(0 0% 100%), hsl(248 250 252));
+    
+    /* Shadows */
+    --shadow-sm: 0 1px 2px 0 hsl(215 25% 27% / 0.05);
+    --shadow: 0 4px 6px -1px hsl(215 25% 27% / 0.1);
+    --shadow-md: 0 10px 15px -3px hsl(215 25% 27% / 0.1);
+    --shadow-lg: 0 25px 50px -12px hsl(215 25% 27% / 0.25);
+    --shadow-primary: 0 10px 30px -10px hsl(224 76% 48% / 0.3);
+    --shadow-accent: 0 8px 25px -8px hsl(14 86% 57% / 0.3);
+    
+    /* Animations */
+    --transition-fast: all 0.15s cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-normal: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-slow: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+    
+    /* Layout */
+    --radius: 0.75rem;
+    --radius-sm: 0.5rem;
+    --radius-lg: 1rem;
+    --radius-xl: 1.5rem;
+    
+    /* Sidebar */
+    --sidebar-background: 0 0% 100%;
+    --sidebar-foreground: 215 25% 27%;
+    --sidebar-primary: 224 76% 48%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 248 250 252;
+    --sidebar-accent-foreground: 215 25% 27%;
     --sidebar-border: 220 13% 91%;
-
-    --sidebar-ring: 217.2 91.2% 59.8%;
+    --sidebar-ring: 224 76% 48%;
   }
 
   .dark {
@@ -100,6 +136,122 @@ All colors MUST be HSL.
   }
 
   body {
-    @apply bg-background text-foreground;
+    @apply bg-background text-foreground font-sans antialiased;
+    background-image: var(--gradient-subtle);
+  }
+}
+
+@layer components {
+  /* Gradient Utilities */
+  .bg-gradient-primary {
+    background-image: var(--gradient-primary);
+  }
+  
+  .bg-gradient-secondary {
+    background-image: var(--gradient-secondary);
+  }
+  
+  .bg-gradient-card {
+    background-image: var(--gradient-card);
+  }
+  
+  /* Shadow Utilities */
+  .shadow-primary {
+    box-shadow: var(--shadow-primary);
+  }
+  
+  .shadow-accent {
+    box-shadow: var(--shadow-accent);
+  }
+  
+  /* Animation Utilities */
+  .transition-fast {
+    transition: var(--transition-fast);
+  }
+  
+  .transition-normal {
+    transition: var(--transition-normal);
+  }
+  
+  .transition-slow {
+    transition: var(--transition-slow);
+  }
+  
+  /* Interactive Elements */
+  .hover-lift {
+    @apply transition-normal hover:shadow-md hover:-translate-y-1;
+  }
+  
+  .hover-glow {
+    @apply transition-normal;
+  }
+  
+  .hover-glow:hover {
+    box-shadow: var(--shadow-primary);
+  }
+  
+  /* Card Variants */
+  .card-elevated {
+    @apply bg-card border shadow-md rounded-lg transition-normal hover:shadow-lg;
+  }
+  
+  .card-interactive {
+    @apply card-elevated hover-lift cursor-pointer;
+  }
+  
+  .card-gradient {
+    @apply rounded-lg transition-normal;
+    background-image: var(--gradient-card);
+  }
+  
+  /* Button Enhancements */
+  .btn-gradient {
+    @apply bg-gradient-primary text-primary-foreground font-semibold rounded-lg transition-normal hover:shadow-primary;
+  }
+  
+  .btn-accent {
+    @apply bg-accent text-accent-foreground font-semibold rounded-lg transition-normal hover:shadow-accent;
+  }
+  
+  .btn-ghost-primary {
+    @apply text-primary border border-primary/20 bg-primary/5 hover:bg-primary hover:text-primary-foreground transition-normal;
+  }
+  
+  /* Input Enhancements */
+  .input-focus {
+    @apply focus:bg-card focus:ring-2 focus:ring-ring focus:ring-offset-0 transition-fast;
+  }
+  
+  /* Text Gradients */
+  .text-gradient-primary {
+    @apply bg-gradient-primary bg-clip-text text-transparent;
+  }
+  
+  .text-gradient-secondary {
+    @apply bg-gradient-secondary bg-clip-text text-transparent;
+  }
+  
+  /* Loading States */
+  .skeleton {
+    @apply bg-muted animate-pulse rounded;
+  }
+  
+  /* Scroll Styling */
+  .scrollbar-thin {
+    scrollbar-width: thin;
+    scrollbar-color: hsl(var(--muted-foreground)) transparent;
+  }
+  
+  .scrollbar-thin::-webkit-scrollbar {
+    width: 6px;
+  }
+  
+  .scrollbar-thin::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  
+  .scrollbar-thin::-webkit-scrollbar-thumb {
+    background-color: hsl(var(--muted-foreground));
+    border-radius: 3px;
   }
 }
